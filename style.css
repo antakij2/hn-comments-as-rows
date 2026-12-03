@@ -1,0 +1,140 @@
+:root{
+    --bg: #14161a;
+    --bubble-root: #4f7cff;
+    --bubble-child: #22262f;
+    --bubble-child-border: #3a3f4b;
+    --text: #e8eaf0;
+    --line: #6b7280;
+}
+*{ box-sizing: border-box; }
+.chart-wrapper{
+    position:relative;
+    width: min(1500px, 94vw);
+    user-select:none;
+}
+.row-block{
+    position:relative;
+    margin-bottom: 70px;
+}
+.row-block:last-child{ margin-bottom: 0; }
+.row-label{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+:root{
+    --node-wrap: 22ch; /* line-wrap width for all node content; set from NODE_WRAP_CHARS in JS */
+}
+.bubble{
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 400;
+    max-width: var(--node-wrap);
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    line-height: 1.4;
+}
+/* rich content resets so fed-in HTML looks right inside a bubble or the expand view */
+.bubble :first-child, .expand-content :first-child{ margin-top: 0; }
+.bubble :last-child, .expand-content :last-child{ margin-bottom: 0; }
+.bubble h1, .bubble h2, .bubble h3, .bubble h4,
+.expand-content h1, .expand-content h2, .expand-content h3, .expand-content h4{
+    margin: 0 0 4px; line-height: 1.25; font-weight: 700;
+}
+.bubble h1, .expand-content h1{ font-size: 1.3em; }
+.bubble h2, .expand-content h2{ font-size: 1.15em; }
+.bubble h3, .bubble h4, .expand-content h3, .expand-content h4{ font-size: 1.05em; }
+.bubble p, .expand-content p{ margin: 0 0 6px; }
+.bubble ul, .bubble ol, .expand-content ul, .expand-content ol{
+    margin: 4px 0 6px; padding-left: 1.2em; font-weight: 400;
+}
+.bubble li, .expand-content li{ margin-bottom: 2px; }
+.bubble a, .expand-content a{ color: #8fb4ff; text-decoration: underline; }
+.bubble.root a, .expand-content.root-style a{ color: #fff; }
+.bubble b, .bubble strong, .expand-content b, .expand-content strong{ font-weight: 700; }
+.bubble i, .bubble em, .expand-content i, .expand-content em{ font-style: italic; }
+.expand-content code{
+    background: rgba(255,255,255,0.1); padding: 2px 5px; border-radius: 4px; font-size: 0.9em;
+}
+.bubble.root{
+    background: var(--bubble-root);
+    color: white;
+    box-shadow: 0 4px 18px rgba(79,124,255,0.35);
+}
+.bubble.child{
+    background: var(--bubble-child);
+    border: 1px solid var(--bubble-child-border);
+    color: var(--text);
+}
+.viewport{
+    position: relative;
+    overflow-x: hidden;
+    width: 100%;
+    cursor: grab;
+}
+.viewport.dragging{ cursor: grabbing; }
+.track{
+    position:relative;
+    display:flex;
+    align-items: flex-start;
+    gap: 26px;
+    padding: 0 10px;
+    will-change: transform;
+}
+.child-bubble{ flex: 0 0 auto; transition: opacity 0.05s linear, transform 0.1s ease; }
+.child-bubble.has-children{ cursor: pointer; }
+.child-bubble.has-children:hover{ filter: brightness(1.15); }
+.child-bubble.has-children:active{ transform: scale(0.95); }
+.child-bubble.focused{ box-shadow: 0 0 0 2px var(--bubble-root); }
+svg.lines{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    overflow: visible;
+    z-index: 0;
+}
+.row-block, .viewport, .track{ z-index: 1; position: relative; }
+.hint{
+    text-align:center;
+    color:#6b7280;
+    font-size:12px;
+    margin-bottom: 20px;
+}
+.expand-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+.expand-overlay.visible{ opacity: 1; pointer-events: auto; }
+.expand-content{
+    background: var(--bubble-child);
+    border: 1px solid var(--bubble-child-border);
+    color: var(--text);
+    padding: 22px 30px;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: 600;
+    max-width: 80vw;
+    user-select: text;
+    cursor: text;
+    transform: scale(0.92);
+    transition: transform 0.15s ease;
+}
+.expand-overlay.visible .expand-content{ transform: scale(1); }
+.expand-content.root-style{
+    background: var(--bubble-root);
+    color: white;
+}
