@@ -340,7 +340,11 @@
       const groupCenter = (groupLeft + groupRight) / 2;
 
       const viewportWidth = childState.viewport.clientWidth;
-      const targetOffset = viewportWidth / 2 - groupCenter;
+      // if the whole group fits, center it; if it's wider than the viewport,
+      // start at the first child so the first ones aren't cut off on the left
+      const targetOffset = (groupRight - groupLeft <= viewportWidth)
+          ? viewportWidth / 2 - groupCenter
+          : -groupLeft + 10;
 
       animateOffsetTo(childState, targetOffset);
 
