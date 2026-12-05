@@ -28,7 +28,13 @@
         parentId = indentToMostRecentIdAtThatIndent[parentIndent];
       }
 
-      const text = tr.querySelector('div.commtext').innerHTML;
+      const votelinks = tr.querySelector('td.votelinks').innerHTML; 
+      const user = tr.querySelector('span.comhead > a').outerHTML;
+      const _age = tr.querySelector('span.comhead > span.age');
+	  const age = _age.innerHTML;
+	  const unvote = _age.nextElementSibling.outerHTML;
+	  const text = tr.querySelector('div.commtext').innerHTML;
+      
       indentToMostRecentIdAtThatIndent[indent] = id;
 
       if (!rows[indent]) {
@@ -36,7 +42,7 @@
       }
       rows[indent][id] = {
         parent: parentId,
-        text: text
+        text: `<div class="node-head">${votelinks}<span>${user} | ${age}${unvote}</span></div>${text}`
       }
     }
 
@@ -57,7 +63,7 @@
     container.innerHTML = `
       <div class="chart-wrapper" id="wrapper">
         <svg class="lines" id="lines"></svg>
-        <div class="hint">drag horizontally to scroll rows · click a node to see its children · double-click it to see its parent · triple-click it to expand &amp; highlight its text</div>
+        <div class="hint">drag horizontally to scroll rows · click a nonmoving node to see its children · double-click to see its parent · triple-click to expand it &amp; highlight its text</div>
         <div id="rows"></div>
       </div>
 
@@ -494,11 +500,23 @@
         }
       }
 
-      state.viewport.addEventListener('mousedown', e => { down(e.clientX, e.target); e.preventDefault(); });
+      // A press that starts on a vote/unvote link is a click on that link: don't start a
+      // drag, don't treat it as a click on the node, and don't preventDefault, so the
+      // link's own click handler runs normally.
+      const startsOnVoteLink = t => !!(t && t.closest && t.closest('a.clicky'));
+
+      state.viewport.addEventListener('mousedown', e => {
+        if (startsOnVoteLink(e.target)) return;
+        down(e.clientX, e.target);
+        e.preventDefault();
+      });
       window.addEventListener('mousemove', e => move(e.clientX));
       window.addEventListener('mouseup', up);
 
-      state.viewport.addEventListener('touchstart', e => down(e.touches[0].clientX, e.target), { passive: true });
+      state.viewport.addEventListener('touchstart', e => {
+        if (startsOnVoteLink(e.target)) return;
+        down(e.touches[0].clientX, e.target);
+      }, { passive: true });
       window.addEventListener('touchmove', e => move(e.touches[0].clientX), { passive: true });
       window.addEventListener('touchend', up);
     }

@@ -89,7 +89,8 @@
 .child-bubble{ flex: 0 0 auto; transition: opacity 0.05s linear, transform 0.1s ease; }
 .child-bubble.has-children{ cursor: pointer; }
 .child-bubble.has-children:hover{ filter: brightness(1.15); }
-.child-bubble.has-children:active{ transform: scale(0.95); }
+/* press-shrink feedback, except while pressing the vote link: shrinking moves the arrow out from under the cursor and the click is lost */
+.child-bubble.has-children:active:not(:has(a.clicky:active)){ transform: scale(0.95); }
 .child-bubble.focused{ box-shadow: 0 0 0 2px var(--bubble-root); }
 svg.lines{
     position:absolute;
@@ -137,4 +138,33 @@ svg.lines{
 .expand-content.root-style{
     background: var(--bubble-root);
     color: white;
+}
+/* node header row: [vote arrow(s)] username | age */
+.node-head{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:6px;
+}
+.node-head center{
+    display:inline-flex;      /* HN wraps the arrows in <center>, a block; keep it on the same line as the username */
+    flex:0 0 auto;
+}
+.node-head center a.clicky{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;               /* the whole box is the click target */
+    height:34px;
+    border-radius:8px;
+    text-decoration:none;
+    cursor:pointer;
+}
+.node-head center a.clicky:hover{ background: rgba(255,255,255,0.14); }
+.node-head center a.clicky:active{ background: rgba(255,255,255,0.24); }
+.node-head .votearrow{
+    width:18px;               /* overrides HN's 10px arrow; background-size must match */
+    height:18px;
+    margin:0;
+    background-size:18px;
 }
