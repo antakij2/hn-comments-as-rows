@@ -64,7 +64,8 @@
 .bubble.root{
     background: var(--bubble-root);
     color: white;
-    box-shadow: 0 4px 18px rgba(79,124,255,0.35);
+    box-shadow: 0 0 0 2px var(--bubble-root);
+	border: 1px solid var(--bubble-child-border);
 }
 .bubble.child{
     background: var(--bubble-child);
