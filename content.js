@@ -33,7 +33,7 @@
       const _age = tr.querySelector('span.comhead > span.age');
 	  const age = _age.innerHTML;
 	  const unvote = _age.nextElementSibling.outerHTML;
-	  const text = tr.querySelector('div.commtext').innerHTML;
+	  const text = tr.querySelector('div.commtext').outerHTML;
       
       indentToMostRecentIdAtThatIndent[indent] = id;
 

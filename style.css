@@ -1,7 +1,7 @@
 :root{
     --bg: #14161a;
-    --bubble-root: #22262f;
-    --bubble-child: #22262f;
+    --bubble-root: #ffffff;
+    --bubble-child: #ffffff;
     --bubble-child-border: #3a3f4b;
     --text: #e8eaf0;
     --line: #6b7280;
@@ -55,7 +55,6 @@
 }
 .bubble li, .expand-content li{ margin-bottom: 2px; }
 .bubble a, .expand-content a{ color: #8fb4ff; text-decoration: underline; }
-.bubble.root a, .expand-content.root-style a{ color: #fff; }
 .bubble b, .bubble strong, .expand-content b, .expand-content strong{ font-weight: 700; }
 .bubble i, .bubble em, .expand-content i, .expand-content em{ font-style: italic; }
 .expand-content code{
@@ -88,7 +87,7 @@
 }
 .child-bubble{ flex: 0 0 auto; transition: opacity 0.05s linear, transform 0.1s ease; }
 .child-bubble.has-children{ cursor: pointer; }
-.child-bubble.has-children:hover{ filter: brightness(1.15); }
+/*.child-bubble.has-children:hover{ filter: brightness(1.15); }*/
 /* press-shrink feedback, except while pressing the vote link: shrinking moves the arrow out from under the cursor and the click is lost */
 .child-bubble.has-children:active:not(:has(a.clicky:active)){ transform: scale(0.95); }
 .child-bubble.focused{ box-shadow: 0 0 0 2px var(--bubble-root); }
