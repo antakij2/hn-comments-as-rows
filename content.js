@@ -364,6 +364,38 @@
       parent.el.classList.add('focused');
       setTimeout(() => parent.el.classList.remove('focused'), 500);
     }
+	
+// ---------- FIND-IN-PAGE (Ctrl+F) SUPPORT ----------
+// Rows move via transform, so the browser can't scroll them by itself. When it tries
+// (it nudges the viewport's native scrollLeft), convert that into our own offset.
+    rowState.forEach(state => {
+      state.viewport.addEventListener('scroll', () => {
+        const sl = state.viewport.scrollLeft;
+        if (sl === 0) return;
+        state.viewport.scrollLeft = 0;
+        stopAnimation(state);
+        state.offsetX -= sl;
+        applyOffset(state);
+      });
+    });
+
+// Also, when the selection (the current find match) lands inside a node that isn't
+// fully in view, slide that node's row so the node is centered.
+    document.addEventListener('selectionchange', () => {
+      const sel = document.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+      let n = sel.anchorNode;
+      const el = n && (n.nodeType === 1 ? n : n.parentElement);
+      const bubble = el && el.closest && el.closest('.child-bubble');
+      const node = bubble && elToNode.get(bubble);
+      if (!node) return;
+      const state = rowState[node.rowIndex];
+      const vr = state.viewport.getBoundingClientRect();
+      const br = bubble.getBoundingClientRect();
+      if (br.left >= vr.left && br.right <= vr.right) return;
+      const center = bubble.offsetLeft + bubble.offsetWidth / 2;
+      animateOffsetTo(state, state.viewport.clientWidth / 2 - center, 200);
+    });
 
 // ---------- MULTI-CLICK DISPATCH ----------
 // 1 click -> children into view, 2 clicks -> parent into view, 3 clicks -> expand.
