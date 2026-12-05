@@ -559,6 +559,20 @@
 
     rowState.forEach(attachDrag);
 
+    // Recompute scroll bounds whenever a row's visible width or its content width
+    // changes for ANY reason (fonts loading, page layout shifting, window resize),
+    // not just on window resize, so the last node can always be scrolled fully in.
+    const boundsObserver = new ResizeObserver(() => {
+      rowState.forEach(state => {
+        computeBounds(state);
+        applyOffset(state);   // re-clamp current position to the new bounds
+      });
+    });
+    rowState.forEach(state => {
+      boundsObserver.observe(state.viewport);
+      boundsObserver.observe(state.track);
+      state.track.childNodes.forEach(n => boundsObserver.observe(n));
+    });
     window.addEventListener('resize', () => {
       rowState.forEach(computeBounds);
       updateAll();
