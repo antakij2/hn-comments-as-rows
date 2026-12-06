@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "HN Comments as Horizontal Rows",
+  "name": "Hacker News Comments as Rows",
   "version": "1.0",
-  "description": "Replace HN comment sections with a row-based comment display, so deeply nested comments are always shown right under the comment they're responding to.",
+  "description": "Replace HN comment sections with a horizontal row-based comment display, so deeply nested comments are always shown right under the comment they're responding to.",
 
   "content_scripts": [
     {
