@@ -90,8 +90,19 @@
 .child-bubble{ flex: 0 0 auto; transition: opacity 0.05s linear, transform 0.1s ease; }
 .child-bubble.has-children{ cursor: pointer; }
 /*.child-bubble.has-children:hover{ filter: brightness(1.15); }*/
-/* press-shrink feedback, except while pressing the vote link: shrinking moves the arrow out from under the cursor and the click is lost */
-.child-bubble.has-children:active:not(:has(a.clicky:active)){ transform: scale(0.95); }
+/* press feedback: darken overlay (no movement, so text never re-snaps); skipped while pressing the vote link */
+.child-bubble.has-children{ position: relative; }
+.child-bubble.has-children::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(0,0,0,0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+.child-bubble.has-children:active:not(:has(a.clicky:active))::after{ opacity: 1; }
 .child-bubble.focused{ box-shadow: 0 0 0 2px var(--bubble-root); }
 svg.lines{
     position:absolute;
