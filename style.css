@@ -130,6 +130,8 @@ svg.lines{
     font-size: 22px;
     font-weight: 600;
     max-width: 80vw;
+    max-height: 85vh;
+    overflow-y: auto;
     user-select: text;
     cursor: text;
     transform: scale(0.92);
