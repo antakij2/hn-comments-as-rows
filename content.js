@@ -33,7 +33,9 @@
       const _age = tr.querySelector('span.comhead > span.age');
 	  const age = _age.innerHTML;
 	  const unvote = _age.nextElementSibling.outerHTML;
-	  const text = tr.querySelector('div.commtext').outerHTML;
+	  const _text = tr.querySelector('div.commtext');
+      const text = _text.outerHTML;
+      const reply = _text.nextElementSibling.outerHTML;
       
       indentToMostRecentIdAtThatIndent[indent] = id;
 
@@ -42,7 +44,7 @@
       }
       rows[indent][id] = {
         parent: parentId,
-        text: `<div class="node-head">${votelinks}<span>${user} | ${age}${unvote}</span></div>${text}`
+        text: `<div class="node-head">${votelinks}<span>${user} | ${age}${unvote}</span></div>${text}${reply}`
       }
     }
 
